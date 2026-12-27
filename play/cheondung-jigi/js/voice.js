@@ -1,0 +1,28 @@
+// 말소리: 옛 게임기 DPCM 채널 그대로 1비트로 푼다. 0이면 한 칸 내려가고 1이면 한 칸 올라가는 계단이 전부다
+// 7비트 계단(0~127)을 2씩 오르내리고, 빠르기는 열여섯 눈금뿐이다. 눈금이 낮을수록 말이 뭉개진다
+{
+const CPU = 1789773, PER = [428, 380, 340, 320, 286, 254, 226, 214, 190, 160, 142, 128, 106, 84, 72, 54], RATE = PER.map(p => CPU / p), TOP = RATE[15];
+const MUF = [330, 420, 560, 800, 1300]; // 낮은 눈금은 높은 결부터 사라진다
+const D = () => window.VOICE || {}, raw = {}, made = {};
+function bytes(id) { const s = atob(D()[id].b), u = new Uint8Array(s.length); for (let i = 0; i < u.length; i++) u[i] = s.charCodeAt(i); return u; }
+// 비트 → 계단
+function steps(u, n = u.length * 8) { const y = new Float32Array(n); let c = 64; for (let i = 0; i < n; i++) { if (u[i >> 3] >> (i & 7) & 1) { if (c <= 125) c += 2; } else if (c >= 2) c -= 2; y[i] = c; } return y; }
+function smooth(x, r, f) { const w = 2 * Math.PI * Math.min(f, r * .46) / r, c = Math.cos(w); let y = x; for (const q of [.541, 1.307]) { const a = Math.sin(w) / (2 * q), a0 = 1 + a, b1 = (1 - c) / a0, b0 = b1 / 2, a1 = -2 * c / a0, a2 = (1 - a) / a0, o = new Float32Array(y.length); let x1 = y[0], x2 = x1, y1 = x1, y2 = x1; for (let i = 0; i < y.length; i++) { const v = y[i], z = b0 * v + b1 * x1 + b0 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = v; y2 = y1; y1 = z; o[i] = z; } y = o; } return y; }
+// 눈금 F 원본: 계단을 풀고 계단 모서리만 살짝 다듬는다
+function full(id) { if (raw[id]) return raw[id]; const d = D()[id]; if (!d) return null; const y = smooth(steps(bytes(id), d.n), TOP, 7600); for (let i = 0; i < y.length; i++) y[i] = (y[i] - 64) / 26; return raw[id] = y; }
+// 천천히: 높이는 그대로 두고 길이만 늘린다. 비슷한 물결끼리 겹쳐 잇는다
+function stretch(x, k) { if (Math.abs(k - 1) < .02) return x; const N = 1200, H = N / 2, R = 380, n = Math.floor(x.length * k), y = new Float32Array(n + N), w = Float32Array.from({ length: N }, (_, i) => .5 - .5 * Math.cos(2 * Math.PI * i / N)); let p = 0; for (let o = 0; o < n; o += H) { let q = Math.round(o / k), b = q, bs = -1e9; if (o) for (let d = -R; d <= R; d += 3) { const c = q + d; if (c < 0 || c + H >= x.length) continue; let s = 0; for (let i = 0; i < H; i += 7) s += x[c + i] * (x[p + H + i] || 0); if (s > bs) { bs = s; b = c; } } for (let i = 0; i < N && b + i < x.length; i++) y[o + i] += x[b + i] * (o || i > H ? w[i] : 1); p = b; } return y.slice(0, n); }
+// 다른 빠르기로 다시 1비트로 적기. 갈래 여덟 개를 남기며 가장 비슷한 계단을 찾는다
+function encode(x, r, beam = 8, amp = 40) { const n = x.length, bit = new Uint8Array(n), y = new Float32Array(n); const pre = [], act = []; let S = [{ c: 64, e: 0, f: 0, s: 0 }]; const a = Math.exp(-2 * Math.PI * Math.min(.22, 3000 / r)); for (let i = 0; i < n; i++) { const t = 64 + x[i] * amp, Q = []; for (let j = 0; j < S.length; j++) { const z = S[j]; for (let b = 0; b < 2; b++) { const c = b ? (z.c <= 125 ? z.c + 2 : z.c) : (z.c >= 2 ? z.c - 2 : z.c), d = t - c, e = a * z.e + (1 - a) * d, f = a * z.f + (1 - a) * e; Q.push({ c, e, f, s: z.s + f * f + .02 * d * d, j, b }); } } Q.sort((p, q) => p.s - q.s); const N = [], seen = new Set(); for (const q of Q) { const k = q.c * 4096 + Math.round(q.f * 16); if (seen.has(k)) continue; seen.add(k); N.push(q); if (N.length >= beam) break; } pre.push(N.map(q => q.j)); act.push(N.map(q => q.b)); S = N; } let j = 0; for (let i = n - 1; i >= 0; i--) { bit[i] = act[i][j]; j = pre[i][j]; } let c = 64; for (let i = 0; i < n; i++) { if (bit[i]) { if (c <= 125) c += 2; } else if (c >= 2) c -= 2; y[i] = (c - 64) / 64; } return { y, bit }; }
+function down(x, r0, r1) { const s = smooth(x, r0, r1 * .42), n = Math.floor(x.length * r1 / r0), y = new Float32Array(n), q = r0 / r1; for (let i = 0; i < n; i++) { const p = i * q, a = p | 0, u = p - a; y[i] = s[a] * (1 - u) + (s[a + 1] || 0) * u; } return y; }
+const rms = x => { let s = 0; for (const v of x) s += v * v; return Math.sqrt(s / x.length) || 1e-6; };
+// 눈금 idx(0~15), 길이 배율 k 로 만든 소리
+function make(id, idx = 15, k = 1) { const key = id + idx + '_' + k; if (made[key]) return made[key]; const f = full(id); if (!f) return null; const x = stretch(f, k); if (idx >= 15) return made[key] = { y: x, r: TOP }; const r = RATE[idx], d = down(idx < 5 ? smooth(smooth(x, TOP, MUF[idx]), TOP, MUF[idx]) : x, TOP, r), g = 1 / Math.max(.05, ...d.reduce((m, v) => Math.abs(v) > m[0] ? [Math.abs(v)] : m, [0])); for (let i = 0; i < d.length; i++) d[i] *= g; const e = encode(d, r, 8, 14 + 30 * Math.pow(idx / 15, .8)), q = rms(x) / rms(e.y); for (let i = 0; i < e.y.length; i++) e.y[i] *= q; return made[key] = { y: e.y, r, bit: e.bit }; }
+// 계단을 그대로 늘려 놓기 (칸마다 평균). 매끄럽게 잇지 않으니 옛 게임기 소리가 난다
+function hold(m, sr) { const n = Math.floor(m.y.length * sr / m.r), o = new Float32Array(n), q = m.r / sr; for (let i = 0; i < n; i++) { let a = i * q, b = a + q, s = 0; for (let j = a | 0; j < b && j < m.y.length; j++) s += m.y[j] * (Math.min(b, j + 1) - Math.max(a, j)); o[i] = s / q; } return o; }
+// 그림에 쓸 0과 1
+function bits(id, idx = 15) { const m = make(id, idx); if (m.bit) return m; const d = D()[id], u = bytes(id), b = new Uint8Array(d.n); for (let i = 0; i < d.n; i++) b[i] = u[i >> 3] >> (i & 7) & 1; m.bit = b; return m; }
+const line = t => { for (const k in D()) if (D()[k].t === t) return k; return null; };
+const buf = {}; function buffer(ctx, id, idx, k) { const key = id + idx + '_' + k; if (buf[key]) return buf[key]; const m = make(id, idx, k); if (!m) return null; const y = hold(m, ctx.sampleRate), b = ctx.createBuffer(1, y.length, ctx.sampleRate); b.copyToChannel(y, 0); return buf[key] = b; }
+window.Voice = { RATE, PER, TOP, make, hold, bits, buffer, line, encode, down, smooth, stretch, has: id => !!D()[id], at: id => D()[id] && D()[id].at, text: id => D()[id].t, len: id => D()[id].n / TOP };
+}

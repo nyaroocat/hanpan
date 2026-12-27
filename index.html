@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>한판극장</title>
+<meta name="description" content="브라우저에서 바로 하는 작은 게임들. 설치 없이 한 판 하고 가세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="한판극장">
+<meta property="og:title" content="한판극장">
+<meta property="og:description" content="브라우저에서 바로 하는 작은 게임들. 설치 없이 한 판 하고 가세요.">
+<meta property="og:image" content="https://nyaroocat.github.io/hanpan/art/cheondung-jangdan-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://nyaroocat.github.io/hanpan/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="art/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Black+Han+Sans&family=East+Sea+Dokdo&family=Hahmlet:wght@900&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="site.css" rel="stylesheet">
+</head>
+<body>
+<div id="screen" aria-hidden="true"></div>
+<header>
+  <h1 class="mark" aria-label="한판극장"><span aria-hidden="true">한</span><span aria-hidden="true">판</span><span aria-hidden="true">극</span><span aria-hidden="true">장</span></h1>
+  <nav><button id="share" type="button">주소 복사</button><button id="info" type="button">이 극장은</button></nav>
+</header>
+<main>
+  <section id="now" aria-live="polite"></section>
+  <div id="wall" role="group" aria-label="걸려 있는 게임"></div>
+</main>
+<button id="still" type="button" hidden></button>
+<dialog id="about" aria-labelledby="ab">
+  <h2 id="ab">이 극장은</h2>
+  <p>브라우저에서 바로 하는 작은 게임을 거는 곳이에요. 설치도 가입도 없어요. 포스터를 고르고 표를 끊으면 바로 시작합니다.</p>
+  <p>점수와 이어 하기는 지금 쓰는 브라우저에만 저장돼요. 다른 기기로는 옮겨 가지 않습니다.</p>
+  <h3>만든 재료</h3>
+  <p>게임과 그림, 소리는 Claude와 함께 코드로 만들었어요. 천둥지기 손님들의 말소리는 사람이 아니라 AI 목소리(Qwen3-TTS)입니다. 3D 화면은 three.js(MIT), 글꼴은 Google Fonts의 Black Han Sans, Bagel Fat One, Hahmlet, East Sea Dokdo, Gowun Batang, IBM Plex Sans KR(SIL OFL)을 썼습니다.</p>
+  <form method="dialog"><button>닫기</button></form>
+</dialog>
+<noscript><p class="nos"><a href="play/cheondung-jangdan/">천둥장단</a> <a href="play/cheondung-jigi/">천둥지기</a></p></noscript>
+<script src="games.js"></script><script src="site.js"></script>
+</body>
+</html>

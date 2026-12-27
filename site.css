@@ -1,0 +1,68 @@
+:root{--ground:#0b0b0d;--ticket:#fff8e8;--on:#131114;--cream:#fff7e6;--x:68%;--pad:clamp(18px,4vw,64px);color-scheme:dark}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{background:var(--ground);transition:background .5s}
+body{min-height:100svh;display:flex;flex-direction:column;color:var(--cream);font:400 16px/1.6 'IBM Plex Sans KR','Malgun Gothic',sans-serif;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #ffd35c;outline-offset:3px}
+[hidden]{display:none!important}
+
+/* 스크린: 고른 포스터가 그 자리에서 화면 가득 펼쳐진다 */
+#screen{position:fixed;inset:0;overflow:hidden;z-index:-1}
+#screen .art{position:absolute;inset:0;background:var(--g)}
+#screen img,#screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--ax) 30%}
+#screen video{opacity:0;transition:opacity 1.2s}#screen video.on{opacity:1}
+#screen .art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--g) 0,color-mix(in srgb,var(--g) 86%,transparent) 26%,color-mix(in srgb,var(--g) 30%,transparent) 48%,transparent 62%),linear-gradient(0deg,var(--g) 0,color-mix(in srgb,var(--g) 55%,transparent) 20%,transparent 42%)}
+
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px var(--pad) 0}
+.mark{display:flex;font:400 27px/1 'Black Han Sans','IBM Plex Sans KR',sans-serif}
+/* 극장 간판의 갈아 끼우는 글자판 */
+.mark span{display:grid;place-items:center;width:38px;height:44px;padding-top:1px;background:linear-gradient(#fff9ea 0 46%,#efe3c6 46% 48%,#fff6df 48%);color:#17130f;border:solid #17130f;border-width:2px 1px}
+.mark span:first-child{border-left-width:2px;border-radius:3px 0 0 3px}.mark span:last-child{border-right-width:2px;border-radius:0 3px 3px 0}
+.mark span:nth-child(2){transform:translateY(1.5px)}.mark span:nth-child(4){transform:translateY(-1px)}
+nav{display:flex;gap:6px}nav button,#still{min-height:44px;padding:0 14px;font-weight:500;border-radius:3px;background:color-mix(in srgb,var(--ground) 78%,transparent)}nav button:hover,#still:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+
+main{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(20px,3.6vh,40px);padding:16px 0 clamp(18px,3.6vh,40px)}
+#now{padding:0 var(--pad);max-width:calc(560px + var(--pad))}
+#now>*{animation:up .5s cubic-bezier(.2,.8,.2,1) both}#now>:nth-child(2){animation-delay:.05s}#now>:nth-child(3){animation-delay:.1s}#now>:nth-child(4){animation-delay:.15s}#now>:nth-child(5){animation-delay:.2s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.tag{font-weight:700;font-size:16px}
+#now h2{margin:2px 0 14px;font-weight:400;line-height:1;text-shadow:0 2px 24px var(--ground)}
+.ink{font-family:'East Sea Dokdo','IBM Plex Sans KR',sans-serif;font-size:clamp(84px,min(15vh,11vw),150px);margin-left:-.04em}
+.plaque{font-family:Hahmlet,'IBM Plex Sans KR',serif;font-weight:900!important;font-size:clamp(58px,min(11vh,8vw),108px);color:#f6c55e;letter-spacing:-.01em;padding-bottom:.14em}
+.bubble{font-family:'Bagel Fat One','IBM Plex Sans KR',sans-serif;font-size:clamp(50px,min(9.4vh,6.4vw),92px);color:#fdf0c4;white-space:nowrap}
+.pitch{font-size:clamp(17px,2.1vh,20px);max-width:29em;text-wrap:pretty;text-shadow:0 0 12px var(--ground)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:14px 0 20px;font-size:15px}dt{font-weight:700}
+
+/* 표: 누르면 오른쪽 조각이 뜯긴다 */
+.ticket{--r:8px;display:inline-flex;position:relative;height:64px;color:var(--on);text-decoration:none;font-weight:700;font-size:19px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45));transition:transform .18s}
+.ticket b,.ticket i{display:grid;place-items:center;height:100%;background:var(--ticket);font-style:normal;font-weight:700}
+.ticket b{padding:0 26px 0 28px;border-radius:5px 0 0 5px;-webkit-mask:radial-gradient(circle var(--r) at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--r) at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle var(--r) at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--r) at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.ticket i{position:relative;width:82px;margin-left:-.5px;border-radius:0 5px 5px 0;font-size:17px;transform-origin:0 0;-webkit-mask:radial-gradient(circle var(--r) at 0 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--r) at 0 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle var(--r) at 0 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--r) at 0 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.ticket i::before{content:"";position:absolute;left:0;top:13px;bottom:13px;border-left:3px dotted color-mix(in srgb,var(--on) 62%,transparent)}
+.ticket:hover{transform:translateY(-3px)}.ticket:hover i{transform:rotate(3deg)}.ticket i{transition:transform .18s}
+.ticket.torn i{transition:transform .5s cubic-bezier(.5,0,.8,.6),opacity .5s .1s;transform:translate(46px,120px) rotate(38deg);opacity:0}
+body.dark::after{content:"";position:fixed;inset:0;background:#000;animation:dark .5s .12s both;z-index:9}@keyframes dark{from{opacity:0}}
+
+/* 포스터 */
+#wall{display:flex;gap:clamp(12px,1.4vw,20px);overflow-x:auto;padding:12px var(--pad) 10px;scrollbar-width:none;scroll-padding:0 var(--pad);align-items:flex-end}
+#wall::-webkit-scrollbar{display:none}
+.po{flex:none;height:clamp(150px,27vh,280px);aspect-ratio:2/3;padding:0;border-radius:3px;overflow:hidden;background:#222;box-shadow:0 8px 22px rgba(0,0,0,.5);transform-origin:50% 100%;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s}
+.po img{width:100%;height:100%;object-fit:cover;display:block}
+.po:hover{transform:translateY(-6px)}
+.po[aria-pressed=true]{box-shadow:0 0 0 3px var(--ground),0 0 0 6px var(--cream),0 8px 22px rgba(0,0,0,.5)}
+
+#still{position:fixed;right:var(--pad);bottom:24px;font-size:15px}
+dialog{margin:auto;width:min(560px,calc(100% - 32px));max-height:calc(100svh - 32px);overflow:auto;border:0;border-radius:4px;padding:26px 28px 24px;background:#fff6df;color:#201a14;line-height:1.7}dialog::backdrop{background:rgba(0,0,0,.68)}
+dialog h2{font:400 32px/1.2 'Black Han Sans','IBM Plex Sans KR',sans-serif;margin-bottom:10px}dialog h3{font-size:16px;margin-top:16px}dialog p+p{margin-top:10px}dialog button{margin-top:18px;min-height:46px;padding:0 24px;background:#201a14;color:#fff6df;font-weight:700;border-radius:3px}
+.nos{padding:24px;font-size:20px}.nos a{color:inherit}
+
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  header{padding-top:14px}.mark{font-size:22px}.mark span{width:31px;height:36px}nav button{padding:0 8px;font-size:15px}nav{gap:0}
+  #screen{position:absolute;height:max(62svh,420px);bottom:auto}
+  #screen .art::after{background:linear-gradient(0deg,var(--g) 0,color-mix(in srgb,var(--g) 72%,transparent) 26%,transparent 60%),linear-gradient(180deg,color-mix(in srgb,var(--g) 55%,transparent),transparent 22%)}
+  main{gap:16px;padding-top:max(24svh,170px)}#now{max-width:none}#now h2{font-size:clamp(64px,19vw,110px)}#now h2.plaque{font-size:clamp(50px,15vw,88px)}#now h2.bubble{font-size:clamp(38px,12.4vw,80px)}
+  .pitch{max-width:none}dl{margin:12px 0 16px}.ticket{display:flex;width:100%;max-width:440px}.ticket b{flex:1}.po{height:186px}#still{position:static;order:9;align-self:flex-start;margin:0 calc(var(--pad) - 14px) 18px;background:none}
+}
+@media (max-height:760px) and (min-width:761px){header{padding-top:14px}main{gap:12px;padding:8px 0 10px}dl{margin:8px 0 14px;line-height:1.5}.ink{font-size:82px}.plaque{font-size:62px}#now h2{margin-bottom:8px}.ticket{height:56px}.po{height:23vh}#wall{padding-bottom:8px}}
+@media (max-height:600px) and (min-width:761px){dl{display:none}.pitch{margin-bottom:14px}#now h2{font-size:72px}#now h2.plaque{font-size:56px}#now h2.bubble{font-size:48px}.ticket{height:54px}.po{height:128px}main{gap:10px;padding-bottom:10px}header{padding-top:12px}}
+@media (prefers-reduced-motion:reduce){#now>*{animation:none}.po,.ticket,.ticket i{transition:none}body.dark::after{animation:none}}
