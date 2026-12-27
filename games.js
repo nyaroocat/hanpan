@@ -29,7 +29,8 @@ window.GAMES = [
    "on": "#131114",
    "face": "ink",
    "x": "68%"
-  }
+  },
+  "v": "d644892f"
  },
  {
   "id": "cheondung-jigi",
@@ -57,6 +58,7 @@ window.GAMES = [
    "face": "plaque",
    "x": "66%",
    "up": "9%"
-  }
+  },
+  "v": "9763d2d8"
  }
 ];
