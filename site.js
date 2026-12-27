@@ -9,7 +9,7 @@ G.forEach((g, i) => { const b = el('button', { type: 'button', className: 'po', 
 function pick(i, from) {
   if (i === cur || !G[i]) return; const g = G[i], old = screen.lastElementChild, t = g.theme, root = document.documentElement.style; cur = i;
   root.setProperty('--ground', t.ground); root.setProperty('--ticket', t.ticket); root.setProperty('--on', t.on); $('meta[name=theme-color]').content = t.ground;
-  const art = el('div', { className: 'art', style: `--g:${t.ground};--ax:${t.x}` }), im = el('img', { src: `art/${g.id}-hero.webp`, alt: '', fetchPriority: 'high' }); art.append(im); screen.append(art);
+  const art = el('div', { className: 'art', style: `--g:${t.ground};--ax:${t.x};--up:${t.up || '0%'}` }), im = el('img', { src: `art/${g.id}-hero.webp`, alt: '', fetchPriority: 'high' }); art.append(im); screen.append(art);
   const done = () => { while (screen.firstElementChild !== art && screen.contains(art)) screen.firstElementChild.remove(); };
   if (old && from && !calm.matches) { const r = from.getBoundingClientRect(), s = screen.getBoundingClientRect(); im.decode().catch(() => { }).then(() => art.animate([{ clipPath: `inset(${r.top - s.top}px ${s.right - r.right}px ${s.bottom - r.bottom}px ${r.left - s.left}px round 3px)` }, { clipPath: 'inset(0 0 0 0 round 0)' }], { duration: 620, easing: 'cubic-bezier(.7,0,.2,1)' }).finished.then(done, done)); } else if (old) done();
   const go = el('a', { className: 'ticket', href: `play/${g.id}/` }, el('b', {}, `${g.name} 시작하기`), el('i', { 'aria-hidden': 'true' }, '입장')); go.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey || calm.matches) return; e.preventDefault(); go.classList.add('torn'); document.body.classList.add('dark'); setTimeout(() => location.href = go.href, 520); };

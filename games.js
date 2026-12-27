@@ -55,7 +55,8 @@ window.GAMES = [
    "ticket": "#cf402d",
    "on": "#fff6e4",
    "face": "plaque",
-   "x": "72%"
+   "x": "66%",
+   "up": "9%"
   }
  }
 ];
