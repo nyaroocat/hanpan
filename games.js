@@ -23,6 +23,7 @@ window.GAMES = [
     "꺼도 끝까지 할 수 있어요"
    ]
   ],
+  "made": "게임과 그림, 소리는 Claude와 함께 코드로 만들었어요. 3D 화면은 three.js(MIT), 글꼴은 Google Fonts의 Jua와 Gaegu(SIL OFL)를 썼습니다.",
   "theme": {
    "ground": "#1a4a36",
    "ticket": "#ffcf3f",
@@ -56,6 +57,7 @@ window.GAMES = [
     "화면이 크게 번쩍여요. 게임 설정에서 줄일 수 있어요"
    ]
   ],
+  "made": "게임과 그림, 소리는 Claude와 함께 코드로 만들었어요. 3D 화면은 three.js(MIT), 글꼴은 Google Fonts의 Hahmlet, East Sea Dokdo, Gowun Batang(SIL OFL)을 썼습니다.",
   "theme": {
    "ground": "#0b0b0d",
    "ticket": "#fff8e8",
@@ -84,6 +86,7 @@ window.GAMES = [
     "꺼도 끝까지 할 수 있어요"
    ]
   ],
+  "made": "게임과 그림, 소리는 Claude와 함께 코드로 만들었어요. 손님들의 말소리는 사람이 아니라 AI 목소리(Qwen3-TTS)입니다. 3D 화면은 three.js(MIT), 글꼴은 Google Fonts의 Hahmlet과 Gowun Batang(SIL OFL)을 썼습니다.",
   "theme": {
    "ground": "#10142e",
    "ticket": "#cf402d",
