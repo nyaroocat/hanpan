@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>말랑 귤그릇 - 한판극장</title>
+<meta name="description" content="노래에 맞춰 귤을 말랑말랑 누르고, 뚜껑을 뜯어 알맹이를 뽕! 귤껍질 그릇에 손님이 부탁한 것을 가득 담아 주세요.">
+<link rel="icon" href="../../art/icon.svg?79549aa2" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="한판극장">
+<meta property="og:title" content="말랑 귤그릇">
+<meta property="og:description" content="노래에 맞춰 귤을 말랑말랑 누르고, 뚜껑을 뜯어 알맹이를 뽕! 귤껍질 그릇에 손님이 부탁한 것을 가득 담아 주세요.">
+<meta property="og:image" content="https://nyaroocat.github.io/hanpan/art/mallang-gyulgeureut-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://nyaroocat.github.io/hanpan/play/mallang-gyulgeureut/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3c98c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Black+Han+Sans&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1013;--or:#ff9320;--red:#ff4b3a;--sun:#ffd53d;--sky:#6cc7ea;--ln:3.5px;color-scheme:light}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font:18px/1.35 Jua,'Malgun Gothic',sans-serif;color:var(--ink);background:#f3c98c;word-break:keep-all;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}:focus{outline:none}:focus-visible{outline:4px solid #2f78c4;outline-offset:3px}
+h1,h2{font-weight:400;line-height:1.12}
+#gl,#fx,#hot{position:fixed;inset:0;width:100%;height:100%}#gl{display:block;touch-action:none}#fx,#hot{pointer-events:none}#fx{z-index:3}
+.b,.box,.s{background:#fff;border:var(--ln) solid var(--ink);border-radius:14px;box-shadow:3px 5px 0 var(--ink)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:2px 20px 3px;font-size:20px;line-height:1.1;white-space:nowrap;transition:transform .07s,box-shadow .07s}.b:hover{background:#fff3cf}.b:active,.s:active{transform:translate(2px,4px);box-shadow:1px 1px 0 var(--ink)}
+.b.main{background:var(--red);color:#fff}.b.main:hover{background:#ff6250}.b.sun,.b[aria-pressed=true]{background:var(--sun)}.b.sky{background:var(--sky)}
+.ic{width:48px;padding:0!important;flex:none}.ic svg{width:27px;height:27px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.full{position:fixed;inset:0;overflow:auto;display:grid;padding:18px;place-items:center}
+#top{position:fixed;left:0;right:0;top:0;z-index:4;padding:max(12px,env(safe-area-inset-top)) 16px 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:12px;pointer-events:none}#top button{pointer-events:auto}#top .l{display:flex;gap:9px}
+#card{position:relative;padding:9px 22px 11px;display:grid;grid-template-columns:auto auto;gap:0 14px;align-items:center;border-radius:22px}#card::after{content:"";position:absolute;right:46px;bottom:-15px;width:20px;height:20px;background:#fff;border:solid var(--ink);border-width:0 var(--ln) var(--ln) 0;transform:skewX(28deg) rotate(38deg);clip-path:polygon(100% 0,100% 100%,0 100%)}#card .nm{font-size:15px;color:#7a4a2a;line-height:1.2}#card .ws{font-size:23px;line-height:1.2}#card .pic{grid-column:2;grid-row:1/3;display:flex;gap:2px}#card canvas{width:50px;height:38px}
+#steps{list-style:none;padding:0;display:flex;gap:5px;justify-self:end}#steps li{width:54px;height:56px;display:grid;justify-items:center;align-content:center;font-size:14px;line-height:1;background:#fff;border:3px solid var(--ink);border-radius:12px}#steps li svg{width:26px;height:26px;margin-bottom:2px}#steps li.on{background:var(--sun);box-shadow:2px 4px 0 var(--ink);transform:translateY(-1px)}#steps li:not(.on,.ok){background:#e9dcc4}
+#lane{position:fixed;left:0;right:0;bottom:max(20px,env(safe-area-inset-bottom));height:clamp(74px,14vh,112px);background:#fff6e2;border:solid var(--ink);border-width:4px 0;pointer-events:none}
+#gate{z-index:4;cursor:pointer;align-content:center;padding-bottom:22vh}#gate span{display:grid;justify-items:center;gap:2px;padding:14px 34px 18px;font-size:20px;border-radius:24px}#gate svg{width:74px;height:74px;margin-top:6px}#gate:hover svg{transform:scale(1.06)}#cnt{display:inline-flex;gap:6px;margin-left:12px;vertical-align:middle}#cnt i{width:16px;height:16px;border-radius:50%;border:3px solid var(--ink);background:#fff}#cnt i.on{background:var(--or)}#gate b{font:400 34px/1.15 'Black Han Sans',Jua,sans-serif;color:var(--red)}
+#hold{z-index:5}#hold span{padding:14px 34px 17px;font-size:26px;background:var(--sun)}
+#home{place-items:center start;padding-left:max(5vw,18px);pointer-events:none}#home>*{pointer-events:auto}#home .in{width:min(470px,100%)}#home h1{font:400 clamp(62px,14vh,118px)/.96 'Bagel Fat One',Jua,sans-serif;color:var(--or);-webkit-text-stroke:17px var(--ink);paint-order:stroke fill;stroke-linejoin:round;text-shadow:5px 8px 0 var(--ink);margin:0 0 14px 6px}#home p{display:table;font-size:20px;padding:5px 18px 7px;margin-bottom:20px;border-radius:20px}#home .b.main{font-size:26px;min-height:62px;padding-inline:32px}
+#pick .in{width:min(660px,100%);padding:22px 24px 26px;text-align:center}#pick h2{font-size:27px;margin-bottom:14px}#seeds{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:18px}.s{display:grid;justify-items:center;font-size:17px;line-height:1.1;padding:6px 2px 9px;transition:transform .07s}.s canvas{width:88px;height:67px}.s[aria-pressed=true]{background:var(--sun)}#pick .row{justify-content:center}#speed{margin-bottom:20px}
+#res{position:fixed;z-index:4;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(580px,calc(100vw - 20px));text-align:center;padding:16px 22px 20px;border-radius:22px}#res h2{font-size:27px;margin-bottom:8px}#res ul{list-style:none;padding:0;display:flex;justify-content:center;gap:4px 22px;flex-wrap:wrap;margin-bottom:6px;font-size:19px}#res li{display:flex;align-items:center;gap:6px}#res li.no{color:#8a7468}#res li svg{width:30px;height:30px}#res p{font-size:16px;color:#7a4a2a;margin-bottom:12px}#res .row{justify-content:center}
+#load{position:fixed;z-index:9;inset:0;display:grid;place-items:center;background:#ffd53d;font-size:26px;transition:opacity .6s}.nogl #load::after{content:"이 기기에서는 3D 화면을 열 수 없어요"}
+@media(max-width:760px){#home{place-items:end center;padding:14px 14px 26px}#home .in{text-align:center}#home h1{-webkit-text-stroke-width:13px}#home p{margin-inline:auto}#home .row{justify-content:center}#top{grid-template-columns:auto 1fr;padding-inline:9px;gap:7px}#top .l{grid-row:1;gap:7px}#steps{grid-row:1;grid-column:2;gap:4px}#steps li{width:44px;height:48px;font-size:13px}#steps li svg{width:21px;height:21px}#card{grid-column:1/-1;justify-self:center;padding:6px 16px 8px}#card .ws{font-size:19px}#card canvas{width:38px;height:29px}.b{padding-inline:15px;font-size:18px}#home .b.main{font-size:23px;padding-inline:24px}#res{padding:14px}#res h2{font-size:22px}#seeds{gap:8px}.s canvas{width:66px;height:50px}.s{font-size:15px}#pick .in{padding:16px 13px 20px}}
+@media(max-height:600px){#home h1{font-size:54px}#home p{display:none}#card .ws{font-size:19px}.s canvas{width:54px;height:41px}#seeds{gap:7px;margin-bottom:10px}#pick h2{margin-bottom:8px;font-size:22px}#speed{margin-bottom:10px}#pick .in{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" role="img" aria-label="귤밭이 보이는 창가 식탁에서 고양이가 커다란 귤을 박자에 맞춰 눌러 그릇을 만든다"></canvas><div id="hot"></div>
+<div id="top" hidden><div class="l"><button class="b" id="quit">그만</button><button class="b ic" id="snd"></button></div><div id="card" class="box" data-side="t" role="status"><div class="nm"></div><div class="ws"></div><div class="pic"></div></div><ol id="steps"></ol></div>
+<div id="lane" data-side="b" aria-hidden="true" hidden></div><canvas id="fx" aria-hidden="true"></canvas>
+<button id="gate" class="full" type="button" aria-label="노래 시작" hidden><span class="box"><b></b><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#ff9320" stroke="#1a1013" stroke-width="5"/><path d="M26 20.500v23l19-11.500z" fill="#fff" stroke="#1a1013" stroke-width="4" stroke-linejoin="round"/></svg></span></button><button id="hold" class="full" type="button" hidden><span class="box">이어 하기</span></button>
+<main id="home" class="full" hidden><div class="in"><h1>말랑<br>귤그릇</h1><div class="row"><button class="b main" id="play">손님 맞이하기</button><button class="b sun" id="free">마음대로 만들기</button></div></div></main>
+<section id="pick" class="full" hidden><div class="in box"><h2>무엇을 담을까요?<span id="cnt" role="img"></span></h2><div id="seeds"></div><div class="row" id="speed" role="group" aria-label="빠르기"><button type="button" class="b" data-v="1">느긋하게</button><button type="button" class="b" data-v="2">알맞게</button><button type="button" class="b" data-v="3">신나게</button></div><div class="row"><button type="button" class="b main" id="fgo">노래 시작</button><button type="button" class="b" id="fno">처음으로</button></div></div></section>
+<section id="res" class="box" data-side="b" hidden></section>
+<div id="load">귤을 고르는 중</div>
+<script src="lib/three.min.js?8a5f7249"></script><script src="js/sound.js?4d4ea8c7"></script><script src="js/kit.js?3049ba13"></script><script src="js/songs.js?a155bb95"></script><script src="js/gyul.js?9ba805e8"></script><script src="js/folk.js?90693d9d"></script><script src="js/view.js?77579ce2"></script><script src="js/room.js?af523e49"></script><script src="js/bowl.js?febb90f0"></script><script src="js/game.js?a97f36ec"></script>
+<script src="../back.js?da26439d" data-home="#home"></script>
+</body>
+</html>
