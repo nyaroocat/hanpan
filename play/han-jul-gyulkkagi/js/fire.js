@@ -1,0 +1,31 @@
+// 장작 난로: 배불뚝이 무쇠 난로, 작은 문 안의 불, 쌓아 둔 장작. 장작이 '딱' 터질 때마다 불티가 함께 튄다 (소리와 그림이 짝)
+{
+const { T, PI, TAU, V, cl, lerp, sm, G, Kit, rnd } = K; let g = null, fl, li, sp, S = [], t = 0, nx = 1.2, hot = 0; const m4 = new T.Matrix4(), R = Math.random;
+const FR = `varying vec2 u;uniform float t,h;float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec4 q=fract(sin(vec4(dot(i,vec2(127.1,311.7)),dot(i+vec2(1,0),vec2(127.1,311.7)),dot(i+vec2(0,1),vec2(127.1,311.7)),dot(i+vec2(1),vec2(127.1,311.7))))*43758.5);return mix(mix(q.x,q.y,f.x),mix(q.z,q.w,f.x),f.y);}
+void main(){vec2 p=u;float a=n(vec2(p.x*5.,p.y*3.4-t*1.5)),b=n(vec2(p.x*10.+3.,p.y*7.-t*2.6));float w=.5-abs(p.x-.5+(a-.5)*.16*p.y);float f=w*2.5+.32-p.y*1.12+(a*.62+b*.32-.45)*.8+h*.12;
+vec3 c=mix(vec3(.23,.05,.03),vec3(.86,.2,.04),smoothstep(.02,.3,f));c=mix(c,vec3(1.,.55,.1),smoothstep(.28,.6,f));c=mix(c,vec3(1.,.88,.45),smoothstep(.62,1.05,f));
+// 밑에 놓인 장작 두 개와 붉은 숯
+float l=min(abs(p.y-.13-(p.x-.5)*.16),abs(p.y-.1+(p.x-.5)*.2));float lg=smoothstep(.085,.065,l)*step(.08,p.x)*step(p.x,.92);vec3 k=mix(vec3(.16,.07,.05),vec3(1.,.36,.06),smoothstep(.5,.75,n(p*vec2(16.,20.)+t*.12)));c=mix(c,k,lg);gl_FragColor=vec4(c,1.);}`;
+const build = sc => { g = new T.Group(); const k = new Kit(), I = '#4b4754', J = '#6b6675';
+  k.add(G.box(2.5, .12, 2, .05), '#b7a99b', [0, .05, 0]); for (let i = 0; i < 5; i++) k.add(G.box(.47, .035, 1.86, .016), i % 2 ? '#c4b7a9' : '#ab9d90', [-.98 + i * .49, .12, 0]);
+  for (const a of [.6, 2.54, 4.71]) k.add(G.tube([[Math.sin(a) * .45, .62, Math.cos(a) * .45], [Math.sin(a) * .72, .42, Math.cos(a) * .72], [Math.sin(a) * .7, .14, Math.cos(a) * .7]], q => .085 - q * .03, 10, 8), I);
+  k.add(G.vase([[0, .4], [.5, .42], [.76, .62], [.88, 1], [.8, 1.36], [.62, 1.62], [.6, 1.7]], 44), I, [0, 0, 0], [0, 0, 0], 1, { g: .35 });
+  for (const [y, r] of [[.56, .74], [1.46, .77]]) k.add(G.ring(r, .035, 44, 8), J, [0, y, 0], [PI / 2, 0, 0], 1, { g: .4 }); k.add(G.vase([[0, 1.68], [.74, 1.68], [.78, 1.74], [.74, 1.8], [0, 1.81]], 44), J, [0, 0, 0], [0, 0, 0], 1, { g: .4 });
+  // 굴뚝은 뒤에서 위로
+  k.add(G.cyl(.2, .2, 9, 22), I, [-.18, 6.2, -.34], [0, 0, 0], 1, { g: .3 }); for (const y of [1.86, 3.2, 5.1]) k.add(G.ring(.21, .04, 24, 8), J, [-.18, y, -.34], [PI / 2, 0, 0], 1, { g: .4 });
+  // 문틀과 살, 손잡이
+  k.push([0, 1, .83]); for (const e of [-1, 1]) { k.add(G.box(.11, .84, .16, .04), J, [e * .49, 0, 0], [0, 0, 0], 1, { g: .4 }).add(G.box(1.08, .11, .16, .04), J, [0, e * .37, 0], [0, 0, 0], 1, { g: .4 }); } for (const x of [-.22, 0, .22]) k.add(G.cyl(.018, .018, .66, 8), I, [x, 0, .05]); k.add(G.cap(.045, .14, 10), '#c98d58', [.6, .04, .1]).pop(); k.add(G.box(.86, .05, .42, .02), J, [0, .53, .98], [.05, 0, 0], 1, { g: .3 });
+  // 주전자
+  k.push([.24, 1.8, .16]).add(G.vase([[0, 0], [.3, .01], [.36, .13], [.3, .3], [.17, .38], [0, .39]], 30), '#f4c542', [0, 0, 0], [0, 0, 0], 1, { g: .45 }).add(G.vase([[0, .37], [.15, .38], [.12, .43], [0, .45]], 20), '#f4c542', [0, 0, 0], [0, 0, 0], 1, { g: .45 }).add(G.ball(.045, 12, 8), '#4b4754', [0, .48, 0]).add(G.tube([[.28, .12, 0], [.46, .2, 0], [.52, .36, 0]], q => .062 - q * .026, 10, 8), '#f4c542', [0, 0, 0], [0, 0, 0], 1, { g: .45 }).add(G.tube([[-.27, .24, 0], [-.24, .56, 0], [0, .68, 0], [.2, .54, 0], [.25, .28, 0]], .024, 20, 7), '#4b4754').pop();
+  // 장작더미
+  const r = rnd(7), L = []; for (let j = 0; j < 3; j++) for (let i = 0; i < 4 - j; i++) L.push([(i - (3 - j) / 2) * .37, .25 + j * .32]); k.push([-1.95, 0, .15], [0, .3, 0]); k.add(G.box(1.75, .06, 1.1, .02), '#8c5a2e', [0, .04, 0]); L.forEach(([x, y], i) => { const q = .165 + r() * .02, c = ['#8a5a3a', '#7a4c30', '#9a6a44'][i % 3], z = (r() - .5) * .1; k.add(G.cyl(q, q, 1.05, 14), c, [x, y, z], [PI / 2, r() * 3, 0]); k.add(G.cyl(q * .86, q * .86, .02, 14), '#efcf9d', [x, y, z + .53], [PI / 2, 0, 0]); for (const s of [.56, .28]) k.add(G.ring(q * s, .01, 16, 5), '#c4935a', [x, y, z + .542]); }); k.pop();
+  g.add(k.mesh()); for (const [x, z, s, i] of [[-.36, .36, .2, 0], [-.1, .52, .17, 1]]) { const w = Gyul.whole('gyul', i); w.scale.setScalar(s * .6); w.position.set(x, 1.8 + s * .62, z); w.rotation.set(.2, x * 5, .1); g.add(w); }
+  fl = new T.Mesh(new T.PlaneGeometry(.9, .7), new T.ShaderMaterial({ uniforms: { t: { value: 0 }, h: { value: 0 } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: FR })); fl.position.set(0, 1, .885); g.add(fl);
+  li = new T.PointLight('#ff8f3c', .85, 7.5, 1.6); li.position.set(0, 1.05, 1.9); g.add(li);
+  sp = new T.InstancedMesh(new T.SphereGeometry(1, 8, 6), new T.MeshBasicMaterial({ color: '#ffb63d' }), 26); sp.frustumCulled = false; g.add(sp); S = Array.from({ length: 26 }, () => ({ l: 0 })); draw(); sc.add(g); Snd.burn(.62); return g; };
+const draw = () => { S.forEach((p, i) => { const k = p.l > 0 ? p.r * sm(0, .5, p.l) : 0; m4.makeScale(k, k, k); if (k) m4.setPosition(p.x, p.y, p.z); sp.setMatrixAt(i, m4); }); sp.instanceMatrix.needsUpdate = true; };
+// 터질 때가 되면 소리와 불티를 같이 낸다
+const pop = v => { Snd.fx('fire', v); hot = Math.max(hot, v); let n = 2 + v * 7 | 0; for (const p of S) { if (p.l > 0) continue; Object.assign(p, { x: (R() - .5) * .6, y: .9 + R() * .3, z: 1, a: (R() - .5) * 1.3, b: 1 + R() * 1.5 * (.6 + v), c: .35 + R() * .8, l: .7 + R() * .7, r: .016 + R() * .02 }); if (!--n) break; } };
+const tick = dt => { if (!g) return; t += dt; hot = Math.max(0, hot - dt * 1.8); fl.material.uniforms.t.value = t; fl.material.uniforms.h.value = hot; li.intensity = .85 * (1 + .05 * Math.sin(t * 2.3) + .04 * Math.sin(t * 3.7 + 1) + hot * .16); nx -= dt; if (nx <= 0) { const q = R(); pop(q > .88 ? .72 + R() * .28 : .08 + q * .4); nx = q > .62 ? .1 + R() * .3 : .8 + R() * 2.4; } let on = 0; for (const p of S) if (p.l > 0) { on = 1; p.l -= dt; p.b -= 2.1 * dt; p.x += (p.a + Math.sin(t * 5 + p.c * 9) * .25) * dt; p.y += p.b * dt; p.z += p.c * dt; } if (on || sp.dirty) draw(); sp.dirty = on; };
+window.Fire = { build, tick, pop, place(h, wide) { if (!g) return; const [x, z, s, r] = h && wide ? [3.35, -2.9, 1, -.24] : wide ? [3.25, -2.75, 1, -.26] : [1.55, -3, .85, -.1]; g.position.set(x, 0, z); g.scale.setScalar(s); g.rotation.y = r; }, get g() { return g; } };
+}

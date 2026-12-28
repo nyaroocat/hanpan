@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>한 줄 귤까기 - 한판극장</title>
+<meta name="description" content="커다란 귤껍질을 끊기지 않게 한 줄로 까 보세요. 가늘수록 길어지지만, 손이 흔들리면 툭! 벽난로 옆에서 천천히 하면 됩니다.">
+<link rel="icon" href="../../art/icon.svg?79549aa2" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="한판극장">
+<meta property="og:title" content="한 줄 귤까기">
+<meta property="og:description" content="커다란 귤껍질을 끊기지 않게 한 줄로 까 보세요. 가늘수록 길어지지만, 손이 흔들리면 툭! 벽난로 옆에서 천천히 하면 됩니다.">
+<meta property="og:image" content="https://nyaroocat.github.io/hanpan/art/han-jul-gyulkkagi-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://nyaroocat.github.io/hanpan/play/han-jul-gyulkkagi/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e2b08a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gaegu:wght@700&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4a3230;--soft:#866a5e;--red:#e2574a;--or:#f07d12;color-scheme:light}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font:18px/1.4 Jua,'Malgun Gothic',sans-serif;color:var(--ink);background:#e2b08a;word-break:keep-all;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}:focus{outline:none}:focus-visible{outline:4px solid #2f78c4;outline-offset:2px}
+h1,h2,h3{font-weight:400;line-height:1.12}
+#gl,#hot{position:fixed;inset:0;width:100%;height:100%}#gl{display:block;touch-action:none}#hot{pointer-events:none}.run #gl{cursor:none}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:5px 22px 7px;font-size:20px;line-height:1.1;white-space:nowrap;border:0 solid transparent;border-image:var(--k,var(--k-white)) 48 fill/22px/3px round;transition:transform .08s}.b:hover{filter:brightness(1.04)}.b:active{transform:scale(.95)}.b.main{--k:var(--k-red);color:#fff}.b.sun{--k:var(--k-sun)}.b.sky{--k:var(--k-sky)}.b[aria-pressed=true],.b[aria-checked=true]{--k:var(--k-sun)}.b:disabled{opacity:.45;cursor:default}
+.ic{width:48px;height:48px;padding:0}.ic svg{width:27px;height:27px}
+#top{position:fixed;left:0;right:0;top:0;padding:max(12px,env(safe-area-inset-top)) 16px 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;pointer-events:none}#top button{pointer-events:auto}#top .l{display:flex;gap:8px}#top .r{justify-self:end}
+#len{text-align:center;font:400 clamp(44px,8.4vh,76px)/1 'Bagel Fat One',Jua,sans-serif;color:#fff8e8;-webkit-text-stroke:9px #5a3222;paint-order:stroke fill;stroke-linejoin:round;font-variant-numeric:tabular-nums}#len small{font-size:.48em;margin-left:.12em}
+#nx{display:flex;align-items:center;gap:10px;justify-content:center;margin:6px auto 0;height:38px;padding:0 18px;width:fit-content;border:0 solid transparent;border-image:var(--k-chip) 72 fill/19px/3px round;font-size:17px;white-space:nowrap}#nx:empty{display:none}#nx i{width:96px;height:9px;border-radius:5px;background:#ecdcc0;overflow:hidden}#nx b{display:block;height:100%;background:var(--or);border-radius:5px}
+#who{padding:6px 18px 8px;border:0 solid transparent;border-image:var(--k-name) 72 fill/20px/2px round;color:#fff;font-size:19px}
+#hand{position:fixed;left:0;top:0;pointer-events:none;will-change:transform}#hand .dt{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#fff8e8;border:4px solid #5a3222;box-shadow:0 0 0 calc(var(--c,0)*7px) rgba(255,204,60,.75)}#hand .rg{position:absolute;left:-29px;top:-29px;width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--red) var(--p,0%),rgba(255,248,232,.75) 0);-webkit-mask:radial-gradient(circle,#0000 21px,#000 22px);mask:radial-gradient(circle,#0000 21px,#000 22px);opacity:0;transition:opacity .15s}#hand.on .rg{opacity:1}#hand .w{position:absolute;left:36px;top:-18px;font-size:21px;line-height:36px;padding:0 13px;white-space:nowrap;border-radius:18px;background:#fff8e8;color:var(--ink);font-variant-numeric:tabular-nums;box-shadow:0 2px 6px rgba(70,35,10,.35)}#hand .w.thin{background:var(--red);color:#fff}#hand .w.good{background:#ffd163}
+#go{position:fixed;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;display:grid;place-items:center}#go::before{content:"";position:absolute;inset:0;border-radius:50%;border:6px solid #fff8e8;box-shadow:0 0 0 3px #5a3222,inset 0 0 0 3px #5a3222;animation:pl 1.1s infinite ease-in-out}@keyframes pl{50%{transform:scale(.8)}}#go span{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);white-space:nowrap;border:0 solid transparent;border-image:var(--k-sun) 48 fill/20px/3px round;padding:7px 18px 9px;font-size:20px}
+#tip{position:fixed;width:max-content;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100vw - 20px);border:0 solid transparent;border-image:var(--k-chip) 72 fill/24px/3px round;padding:9px 26px 11px;font-size:19px;text-align:center;transition:opacity .3s}#tip.off{opacity:0}#tip em{font-style:normal;color:#c23b2c}
+.num{position:fixed;left:50%;top:27%;transform:translate(-50%,0);font:400 46px/1 'Bagel Fat One',Jua,sans-serif;color:#ffd163;-webkit-text-stroke:9px #5a3222;paint-order:stroke fill;stroke-linejoin:round;white-space:nowrap;pointer-events:none;animation:num 1.5s forwards}@keyframes num{0%{opacity:0;transform:translate(-50%,16px) scale(.7)}15%{opacity:1;transform:translate(-50%,0) scale(1.08)}25%{transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-22px)}}
+.full{position:fixed;inset:0;overflow:auto;display:grid;padding:18px;place-items:center}
+.pan{border:0 solid transparent;border-image:var(--k-pan) 72 fill/36px/2px round;padding:26px 28px 24px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#home{place-items:center start;padding-left:max(5vw,18px);pointer-events:none}#home>*{pointer-events:auto}#home .in{width:min(480px,100%)}#home h1{font:400 clamp(58px,12.5vh,104px)/.98 'Bagel Fat One',Jua,sans-serif;color:#ff9a1f;-webkit-text-stroke:16px #fff8e8;paint-order:stroke fill;stroke-linejoin:round;filter:drop-shadow(0 0 1px #5a3222) drop-shadow(0 5px 0 #a5531a);margin:0 0 8px 4px}#home p{display:table;font-size:19px;padding:7px 20px 9px;margin-bottom:16px;border:0 solid transparent;border-image:var(--k-chip) 72 fill/22px/3px round}
+#kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}#kinds button{display:grid;justify-items:center;gap:0;padding:10px 4px 11px;border:0 solid transparent;border-image:var(--k-white) 48 fill/22px/3px round;font-size:20px;line-height:1.2}#kinds button[aria-checked=true]{border-image-source:var(--k-sun)}#kinds small{font-size:15px;color:var(--soft)}#kinds canvas{width:74px;height:66px}
+#home .b.main{font-size:25px;min-height:60px;padding-inline:36px}
+#res{background:rgba(74,42,24,.42)}#card{width:min(900px,100%);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 28px;padding:26px 30px}#card h2{grid-column:1/-1;font-size:30px;color:#3d8a2f;margin-bottom:8px}#card h2 b{font-weight:400;color:#fff;background:#3d8a2f;border-radius:10px;padding:1px 12px 3px;margin-right:10px;font-size:.8em}#sheet{width:100%;aspect-ratio:1.18;display:block}#card .n{font:400 58px/1.05 'Bagel Fat One',Jua,sans-serif;color:var(--or);font-variant-numeric:tabular-nums}#card .n small{font-size:.45em;margin-left:4px}#card .why{color:var(--soft);margin:2px 0 12px}
+.rk{list-style:none;padding:0;font-size:18px}.rk li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;padding:5px 8px;align-items:center;font-variant-numeric:tabular-nums}.rk li+li{border-top:2px dashed #ecd6b0}.rk li.me{background:#ffe3a1;border-radius:10px;border-color:transparent}.rk li.me+li{border-color:transparent}.rk span:first-child{color:var(--soft)}.rk .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rk svg{width:18px;height:18px;vertical-align:-3px;margin-left:5px}
+#nmbox{display:flex;gap:8px;margin:12px 0}#nmbox input,.pl input{flex:1;height:48px;border:0;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 3px #ecd0a2;padding:0 14px;font-size:20px;-webkit-user-select:text;user-select:text;width:100%}#card .row{margin-top:14px;grid-column:1/-1;justify-content:center}
+#pop{background:rgba(74,42,24,.42)}#pop .pan{width:min(560px,100%)}#pop h2{font-size:29px;margin-bottom:12px}#pop .row{margin-bottom:12px}.pl{display:grid;gap:9px;margin-bottom:16px}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#e9bd92;font-size:24px;transition:opacity .6s}.nogl #load::after{content:"이 기기에서는 3D 화면을 열 수 없어요"}
+@media(max-width:760px){#home{place-items:end center;padding:14px}#home .in{text-align:center}#home p{margin-inline:auto}#home .row{justify-content:center}#kinds canvas{width:56px;height:50px}#kinds button{padding:6px 2px 8px;font-size:18px}#card{grid-template-columns:1fr;padding:20px}#sheet{aspect-ratio:1.5}#card h2{font-size:25px}#card .n{font-size:46px}#top{grid-template-columns:auto 1fr auto;padding-inline:10px}#len{font-size:44px}#nx{padding:0 12px;font-size:15px}#nx i{width:54px}#tip{font-size:17px;padding:7px 18px 9px}#go span{left:50%;top:100%;transform:translate(-50%,6px)}.b{padding-inline:17px}}
+@media(max-height:600px){#home h1{font-size:54px}#home p{display:none}#kinds canvas{width:46px;height:40px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}.num{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" role="img" aria-label="눈 오는 창가 식탁 위에서 고양이가 커다란 귤껍질을 한 줄로 까고 있다"></canvas><div id="hot"></div>
+<div id="top" data-side="t" hidden><div class="l"><button class="b" id="quit">그만</button><button class="b ic" id="snd"></button></div><div><div id="len" role="status">0<small>cm</small></div><div id="nx"></div></div><div class="r"><div id="who" hidden></div></div></div>
+<div id="hand" hidden><div class="rg"></div><div class="dt"></div><div class="w"></div></div>
+<button id="go" hidden aria-label="까기 시작"><span>여기부터 까기</span></button>
+<p id="tip" class="off" role="status"></p>
+<main id="home" class="full" hidden><div class="in"><h1>한 줄<br>귤까기</h1><p>끊기지 않게, 가늘고 길게!</p><div id="kinds" role="radiogroup" aria-label="무엇을 깔까요"></div><div class="row"><button class="b main" id="play">까기</button><button class="b sky" id="vs">친구랑 시합</button><button class="b" id="rank">순위</button></div></div></main>
+<section id="res" class="full" hidden><div class="pan" id="card"><h2></h2><canvas id="sheet" width="900" height="762" role="img" aria-label="펼친 귤껍질"></canvas><div><div class="n"></div><p class="why"></p><ol class="rk"></ol><div id="nmbox"><input id="nm" maxlength="8" placeholder="이름" aria-label="순위에 적을 이름"><button class="b sun" id="nmok">순위에 적기</button></div></div><div class="row"><button class="b main" id="again">한 번 더</button><button class="b sun" id="save">그림으로 저장</button><button class="b" id="out">처음으로</button></div></div></section>
+<section id="pop" class="full" hidden><div class="pan"></div></section>
+<div id="load">귤을 고르는 중</div>
+<script src="lib/three.min.js?8a5f7249"></script><script src="js/wax.js?43c64700"></script><script src="js/skin.js?d1f22bda"></script><script src="js/ember.js?2eacde5a"></script><script src="js/sound.js?9153cda8"></script><script src="js/kit.js?7bf5365a"></script><script src="js/gyul.js?690af902"></script><script src="js/folk.js?90693d9d"></script><script src="js/view.js?84db0ff0"></script><script src="js/room.js?4bafe54d"></script><script src="js/strip.js?bfba50ff"></script><script src="js/fire.js?533f5cef"></script><script src="js/game.js?c6f6aefd"></script>
+<script src="../back.js?da26439d" data-home="#home"></script>
+</body>
+</html>

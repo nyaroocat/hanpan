@@ -2,9 +2,9 @@
 {
 const $ = s => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion:reduce)'), el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const n in a) n in e && n !== 'style' ? e[n] = a[n] : e.setAttribute(n, a[n]); e.append(...k); return e; };
 const G = window.GAMES, screen = $('#screen'), wall = $('#wall'), now = $('#now'), still = $('#still'), save = navigator.connection && navigator.connection.saveData; let cur = -1, vt = 0, stop = calm.matches || save;
-const face = { ink: 'ink', plaque: 'plaque', bubble: 'bubble', scrap: 'scrap' };
-// scrap: 글자마다 찢은 종이 한 장
-const name = g => g.theme.face === 'scrap' ? [...g.name].map(c => c === ' ' ? ' ' : el('i', { ariaHidden: 'true' }, el('b', {}, c))) : [g.name];
+const face = { ink: 'ink', plaque: 'plaque', bubble: 'bubble', scrap: 'scrap', staff: 'staff' };
+// scrap: 글자마다 찢은 종이 한 장. staff: 오선 위에 음표처럼 놓인 글자
+const name = g => g.theme.face === 'scrap' || g.theme.face === 'staff' ? [...g.name].map(c => c === ' ' ? ' ' : el('i', { ariaHidden: 'true' }, el('b', {}, c))) : [g.name];
 
 G.forEach((g, i) => { const b = el('button', { type: 'button', className: 'po', 'aria-label': g.name, 'aria-pressed': 'false' }, el('img', { src: `art/${g.id}-poster.webp?${g.v}`, alt: '', width: 600, height: 900, decoding: 'async' })); b.onclick = () => i === cur ? $('.ticket').click() : pick(i, b); wall.append(b); });
 
