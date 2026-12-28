@@ -74,7 +74,7 @@ function panel(k, desc, onx, head, act) {
   for (const o of put[k].children) { const h = o.userData.h, p = o.position, s = o.scale.x, w = 1.42 * s, hh = 1.2 * s; add(o, View.boxAt([p.x, p.y + hh / 2, p.z + .12], w, hh, .1), ITEM[h.id].n, Items.thumb(h.id, h.brand, 'th'), desc.item(h), h); }
   Hot.set(out); say(head); UI.focus(out[0].el); return out;
 }
-// 식탁 위에 사 온 물건을 하나씩
-const lay = (id, b, i, n) => { const o = Items.one(id, b), c = Math.min(n, 4), r = Math.floor(i / c), w = r ? n - c : c; o.scale.setScalar(.44); o.position.set(1.35 + (i % c - (w - 1) / 2) * (c > 3 ? .5 : .6), .8, r ? .95 : .35); tableG.add(o); const q = { o, y: .8, s: .44, k: 0, hop: .35 }; cells.push(q); return o; };
+// 식탁 위에 사 온 물건을 하나씩. 뒤에 선 엄마와 나의 얼굴을 가리지 않게 앞쪽에 놓고, 다섯 개부터는 조금 작게 두 줄로 엇갈려 놓는다
+const lay = (id, b, i, n) => { const o = Items.one(id, b), two = n > 4, c = two ? Math.ceil(n / 2) : n, r = i < c ? 0 : 1, w = r ? n - c : c, sp = two ? Math.min(.46, 1.2 / (c - 1)) : .44, z = two ? Math.min(.36, sp * .85) : .44; o.scale.setScalar(z); o.position.set(1.35 + (i - r * c - (w - 1) / 2) * sp + (r && w === c ? sp * .25 : 0), .8, two ? (r ? 1.12 : .66) : 1.02); tableG.add(o); const q = { o, y: .8, s: z, k: 0, hop: .35 }; cells.push(q); return o; };
 window.Home = { enter, room, panel, actor, lay, SPOT, LOOK, get sc() { return sc; }, get S() { return S; }, set S(v) { S = v; }, for: null, clearTable() { tableG.clear(); }, hideTable(v) { put.table.visible = !v; } };
 }
